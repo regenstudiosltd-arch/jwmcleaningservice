@@ -1,0 +1,12 @@
+{
+  "title": "J.W.M Cleaning Services | Professionele schoonmaak in Eindhoven",
+  "description": "J.W.M Cleaning Services biedt professionele schoonmaak voor woningen en bedrijven in Eindhoven en omgeving. Vraag vrijblijvend een offerte aan via WhatsApp.",
+  "language": "nl",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
