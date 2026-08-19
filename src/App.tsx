@@ -1,5 +1,19 @@
 import { useState, useEffect, useRef } from 'react'
 import logoSrc from '@/imports/JWM-Cleaning-Services-Original-Logo.png'
+import heroImage from '@/assets/jwm/hero-cleaner.png'
+import aboutImage from '@/assets/jwm/about-jwm-team.png'
+import serviceDeepCleaning from '@/assets/jwm/service-deep-cleaning.png'
+import serviceWindowCleaning from '@/assets/jwm/service-window-cleaning.png'
+import servicePostConstruction from '@/assets/jwm/service-post-construction-cleaning.png'
+import serviceUpholstery from '@/assets/jwm/service-upholstery-cleaning.png'
+import serviceCommercial from '@/assets/jwm/service-commercial-cleaning.png'
+import serviceDomestic from '@/assets/jwm/service-domestic-cleaning.png'
+import processBefore from '@/assets/jwm/process-before.png'
+import processInspection from '@/assets/jwm/process-inspection.png'
+import processDeepCleaning from '@/assets/jwm/process-deep-cleaning.png'
+import processDetailWork from '@/assets/jwm/process-detail-work.png'
+import processQualityCheck from '@/assets/jwm/process-quality-check.png'
+import processAfter from '@/assets/jwm/process-after.png'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Lang = 'nl' | 'en'
@@ -23,6 +37,7 @@ const T = {
       cta1: 'Offerte aanvragen',
       cta2: 'Boek een schoonmaak',
       trust: ['Flexibele planning', 'Professioneel team', 'Milieubewuste opties'],
+      imageAlt: 'J.W.M-medewerker tijdens professionele huishoudelijke schoonmaak',
     },
     google: {
       label: 'Google Bedrijfsprofiel',
@@ -59,11 +74,20 @@ const T = {
       counter: 'van',
       prev: 'Vorige',
       next: 'Volgende',
+      imageAlts: [
+        'J.W.M-medewerkers aan het begin van een professionele schoonmaak',
+        'J.W.M-team dat een woning zorgvuldig beoordeelt',
+        'J.W.M-medewerker tijdens een grondige reiniging',
+        'J.W.M-medewerkers tijdens gedetailleerd schoonmaakwerk',
+        'J.W.M-team tijdens de kwaliteitscontrole',
+        'J.W.M-medewerkers na een zorgvuldig uitgevoerde schoonmaak',
+      ],
     },
     about: {
       eyebrow: 'Over J.W.M',
       title: 'Persoonlijk, betrouwbaar en grondig — elke keer opnieuw.',
       body: 'J.W.M Cleaning Services is een lokaal schoonmaakbedrijf uit Eindhoven. Wij geloven in directe communicatie, vakmanschap en een aanpak die past bij uw situatie. Geen onpersoonlijk callcenter, geen wisselend personeel — maar een vast aanspreekpunt en een team dat trots is op zijn werk.',
+      imageAlt: 'J.W.M schoonmaakteam met professionele schoonmaakmaterialen',
       principles: [
         { nl: 'Persoonlijk', desc: 'Direct contact, vaste medewerkers, op maat gemaakt plan.' },
         { nl: 'Betrouwbaar', desc: 'Afspraken zijn afspraken — op tijd, volgens afspraak.' },
@@ -173,6 +197,7 @@ const T = {
       cta1: 'Request a quote',
       cta2: 'Book a cleaning',
       trust: ['Flexible scheduling', 'Professional team', 'Eco-conscious options'],
+      imageAlt: 'J.W.M cleaner performing professional domestic cleaning',
     },
     google: {
       label: 'Google Business Profile',
@@ -209,11 +234,20 @@ const T = {
       counter: 'of',
       prev: 'Previous',
       next: 'Next',
+      imageAlts: [
+        'J.W.M cleaners at the start of a professional cleaning service',
+        'J.W.M team carefully assessing a home',
+        'J.W.M cleaner performing a deep clean',
+        'J.W.M cleaners completing detailed cleaning work',
+        'J.W.M team completing a quality check',
+        'J.W.M cleaners after a carefully completed cleaning service',
+      ],
     },
     about: {
       eyebrow: 'About J.W.M',
       title: 'Personal, reliable and thorough — every time.',
       body: 'J.W.M Cleaning Services is a local cleaning company from Eindhoven. We believe in direct communication, craftsmanship and an approach tailored to your situation. No impersonal call centres, no revolving-door staff — just a fixed point of contact and a team proud of its work.',
+      imageAlt: 'J.W.M cleaning team with professional cleaning supplies',
       principles: [
         { nl: 'Personal', desc: 'Direct contact, dedicated staff, a plan built around you.' },
         { nl: 'Reliable', desc: 'A promise is a promise — on time, as agreed.' },
@@ -312,23 +346,9 @@ const T = {
 const WA_URL = 'https://wa.me/31684770411'
 const WA_NUM = '+31684770411'
 
-const SLIDER_IMAGES = [
-  'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1200&h=700&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&h=700&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1563453392212-326f5e854473?w=1200&h=700&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=700&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1527515637462-cff94ced849e?w=1200&h=700&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&h=700&fit=crop&auto=format',
-]
+const SLIDER_IMAGES = [processBefore, processInspection, processDeepCleaning, processDetailWork, processQualityCheck, processAfter]
 
-const SERVICE_IMAGES = [
-  'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&h=400&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1527515637462-cff94ced849e?w=600&h=400&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1558317374-067fb5f30001?w=600&h=400&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop&auto=format',
-  'https://images.unsplash.com/photo-1563453392212-326f5e854473?w=600&h=400&fit=crop&auto=format',
-]
+const SERVICE_IMAGES = [serviceDeepCleaning, serviceWindowCleaning, servicePostConstruction, serviceUpholstery, serviceCommercial, serviceDomestic]
 
 function waLink(msg: string) {
   return `${WA_URL}?text=${encodeURIComponent(msg)}`
@@ -568,10 +588,10 @@ function Hero({ t, lang }: { t: typeof T.nl.hero; lang: Lang }) {
         style={{ background: '#E8E4DB' }}
       >
         <img
-          src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&h=900&fit=crop&auto=format"
-          alt="Professional cleaning"
+          src={heroImage}
+          alt={t.imageAlt}
           className="w-full h-full object-cover"
-          style={{ opacity: 0.9 }}
+          style={{ opacity: 0.9, objectPosition: '68% center' }}
           fetchPriority="high"
         />
         <div
@@ -667,7 +687,7 @@ function GooglePanel({ t }: { t: typeof T.nl.google }) {
     <section className="py-10" style={{ background: '#F2EFE8', borderTop: '1px solid rgba(28,28,26,0.08)', borderBottom: '1px solid rgba(28,28,26,0.08)' }}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6">
             {/* Google logo placeholder */}
             <div className="flex items-center gap-2">
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -681,7 +701,7 @@ function GooglePanel({ t }: { t: typeof T.nl.google }) {
             <div className="h-8 w-px" style={{ background: 'rgba(28,28,26,0.15)' }} />
             <div>
               <p className="font-sans text-xs text-[#6B6B67] mb-1" style={{ letterSpacing: '0.06em' }}>{t.label}</p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <Stars />
                 <span className="font-serif font-semibold text-[#1C1C1A]">{t.placeholder}</span>
                 <span className="font-sans text-sm text-[#6B6B67]">— {t.reviews}</span>
@@ -752,11 +772,11 @@ function Services({ t }: { t: typeof T.nl.services }) {
                   <img
                     src={SERVICE_IMAGES[i]}
                     alt={service.name}
-                    className="w-16 h-12 object-cover rounded-sm flex-shrink-0 opacity-70 group-hover:opacity-100 transition-opacity"
+                    className="w-28 h-20 object-cover rounded-sm flex-shrink-0 opacity-75 group-hover:opacity-100 transition-opacity"
                     style={{ background: '#E8E4DB' }}
                     loading="lazy"
-                    width="64"
-                    height="48"
+                    width="112"
+                    height="80"
                   />
                 </div>
                 <p className="font-sans text-sm mb-4" style={{ color: '#6B6B67', lineHeight: '1.65' }}>
@@ -829,7 +849,7 @@ function CleaningSlider({ t }: { t: typeof T.nl.slider }) {
         </div>
 
         {/* Stage tabs */}
-        <div className="flex gap-0 mb-0 overflow-x-auto pb-0">
+        <div className="flex max-w-full gap-0 mb-0 overflow-x-auto pb-0">
           {t.stages.map((stage, i) => (
             <button
               key={i}
@@ -867,7 +887,7 @@ function CleaningSlider({ t }: { t: typeof T.nl.slider }) {
           <img
             key={active}
             src={SLIDER_IMAGES[active]}
-            alt={t.stages[active].label}
+            alt={t.imageAlts[active]}
             className="w-full h-full object-cover"
             style={{
               opacity: animating ? 0 : 1,
@@ -951,10 +971,13 @@ function About({ t }: { t: typeof T.nl.about }) {
               {t.body}
             </p>
             <img
-              src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?w=700&h=480&fit=crop&auto=format"
-              alt="Clean professional space"
+              src={aboutImage}
+              alt={t.imageAlt}
               className="w-full object-cover rounded-sm"
-              style={{ height: '260px', background: '#E8E4DB' }}
+              style={{ height: '260px', background: '#E8E4DB', objectPosition: '40% center' }}
+              loading="lazy"
+              width="1672"
+              height="941"
             />
           </div>
 
